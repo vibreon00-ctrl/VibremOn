@@ -3,58 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>VibremOn | Painel</title>
+<title>VibremOn</title>
 
 <style>
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
 body {
+    margin: 0;
+    min-height: 100vh;
     font-family: Arial, sans-serif;
     background: linear-gradient(135deg, #050d1f, #102d59);
     color: white;
-    min-height: 100vh;
     padding: 20px;
 }
 
 .container {
-    max-width: 480px;
-    margin: auto;
-}
-
-header {
-    text-align: center;
-    padding: 25px 0;
-}
-
-.logo {
-    font-size: 45px;
-    margin-bottom: 10px;
-}
-
-h1 {
-    font-size: 34px;
-    margin-bottom: 10px;
-}
-
-.subtitle {
-    color: #a9bdd9;
-    font-size: 14px;
-}
-
-.codigo {
-    margin-top: 18px;
-    padding: 12px;
-    background: rgba(56,189,248,0.1);
-    border: 1px solid #2563eb;
-    border-radius: 10px;
-    color: #7dd3fc;
-    font-size: 14px;
-    overflow-wrap: anywhere;
+    max-width: 450px;
+    margin: 40px auto;
 }
 
 .card {
@@ -66,35 +33,52 @@ h1 {
     text-align: center;
 }
 
+h1 {
+    text-align: center;
+    font-size: 36px;
+}
+
 h2 {
-    font-size: 19px;
-    margin-bottom: 20px;
+    font-size: 20px;
 }
 
-.status {
-    display: inline-block;
-    padding: 10px 20px;
-    border-radius: 30px;
-    background: #451e2a;
-    color: #ff8c8c;
-    margin-bottom: 20px;
+p {
+    color: #a9bdd9;
 }
 
-.status.ligado {
-    background: #123f32;
-    color: #4ade80;
+input[type="text"] {
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 10px;
+    border: 1px solid #45658b;
+    background: #10213d;
+    color: white;
+    font-size: 16px;
+}
+
+button {
+    cursor: pointer;
+    color: white;
+    font-size: 16px;
+}
+
+.entrar {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
 }
 
 .power {
     width: 110px;
     height: 110px;
     border-radius: 50%;
+    background: #451e2a;
     border: 3px solid #ef4444;
-    background: #291725;
-    color: white;
     font-size: 45px;
-    cursor: pointer;
-    transition: 0.3s;
 }
 
 .power.ligado {
@@ -103,31 +87,24 @@ h2 {
     box-shadow: 0 0 25px #16a34a70;
 }
 
-.descricao {
-    margin-top: 15px;
-    color: #a9bdd9;
-    font-size: 14px;
+.status {
+    margin: 15px;
+    color: #ff8c8c;
 }
 
-.intensidade {
+.status.ligado {
+    color: #4ade80;
+}
+
+.valor {
     font-size: 40px;
     color: #38bdf8;
-    font-weight: bold;
-    margin-bottom: 20px;
+    margin: 20px;
 }
 
 input[type="range"] {
     width: 100%;
     accent-color: #38bdf8;
-    cursor: pointer;
-}
-
-.escala {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 10px;
-    color: #a9bdd9;
-    font-size: 13px;
 }
 
 .modos {
@@ -137,71 +114,47 @@ input[type="range"] {
 }
 
 .modo {
+    padding: 20px 10px;
     background: #10213d;
     border: 2px solid #29476c;
-    border-radius: 14px;
-    padding: 20px 8px;
-    color: white;
-    cursor: pointer;
-    font-size: 14px;
-    transition: 0.3s;
-}
-
-.modo span {
-    display: block;
-    font-size: 30px;
-    margin-bottom: 10px;
-}
-
-.modo:hover:not(:disabled) {
-    border-color: #38bdf8;
+    border-radius: 12px;
 }
 
 .modo.ativo {
-    border-color: #38bdf8;
     background: #12476c;
-    box-shadow: 0 0 15px #0284c750;
+    border-color: #38bdf8;
 }
 
-.modo:disabled,
-input:disabled {
+.modo:disabled {
     opacity: 0.4;
     cursor: not-allowed;
-}
-
-.info {
-    margin-top: 20px;
-    color: #a9bdd9;
-    font-size: 14px;
-    line-height: 1.5;
 }
 
 .sair {
     width: 100%;
     padding: 15px;
-    border: 1px solid #45658b;
     border-radius: 10px;
+    border: 1px solid #45658b;
     background: #10213d;
-    color: white;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-.sair:hover {
-    background: #1e3a5f;
 }
 
 button:focus-visible,
 input:focus-visible {
-    outline: 3px solid #7dd3fc;
-    outline-offset: 4px;
+    outline: 3px solid #38bdf8;
+    outline-offset: 3px;
 }
 
-footer {
-    text-align: center;
-    color: #8296b4;
-    font-size: 12px;
-    margin-top: 30px;
+#painel {
+    display: none;
+}
+
+.codigo {
+    color: #38bdf8;
+    overflow-wrap: anywhere;
+}
+
+#mensagem {
+    color: #ff8c8c;
 }
 </style>
 </head>
@@ -210,177 +163,197 @@ footer {
 
 <div class="container">
 
-<header>
+<!-- TELA DE LOGIN -->
 
-    <div class="logo">💙</div>
+<section id="login">
 
-    <h1>VibremOn</h1>
+    <div class="card">
 
-    <p class="subtitle">
-        Painel de Controle Inteligente
-    </p>
+        <h1>💙 VibremOn</h1>
 
-    <div class="codigo">
-        🔐 Código do dispositivo:
-        <strong id="codigoDispositivo">---</strong>
+        <p>Conecte-se ao seu dispositivo</p>
+
+        <form id="formLogin">
+
+            <label for="codigo">
+                Código do dispositivo
+            </label>
+
+            <input
+                type="text"
+                id="codigo"
+                placeholder="Digite o código do dispositivo"
+                required
+            >
+
+            <button class="entrar" type="submit">
+                Entrar →
+            </button>
+
+        </form>
+
+        <p id="mensagem" role="status"></p>
+
     </div>
 
-</header>
+</section>
 
-<!-- LIGAR E DESLIGAR -->
+<!-- PAINEL PRINCIPAL -->
 
-<section class="card">
+<section id="painel">
 
-    <h2>Controle do Dispositivo</h2>
+    <h1>💙 VibremOn</h1>
 
-    <div id="status" class="status" role="status">
-        ● Desligado
+    <div class="card">
+
+        <h2>Painel de Controle</h2>
+
+        <p>
+            Código do dispositivo:
+        </p>
+
+        <strong class="codigo" id="codigoPainel"></strong>
+
     </div>
 
-    <br>
+    <!-- LIGAR E DESLIGAR -->
 
-    <button
-        id="power"
-        class="power"
-        type="button"
-        aria-label="Ligar"
-        aria-pressed="false">
-        ⏻
+    <div class="card">
+
+        <h2>Controle do Dispositivo</h2>
+
+        <p class="status" id="status" role="status">
+            ● Desligado
+        </p>
+
+        <button
+            class="power"
+            id="botaoPower"
+            type="button"
+            aria-label="Ligar"
+            aria-pressed="false">
+            ⏻
+        </button>
+
+        <p>Toque para ligar ou desligar</p>
+
+    </div>
+
+    <!-- INTENSIDADE -->
+
+    <div class="card">
+
+        <h2>🎚️ Intensidade</h2>
+
+        <div class="valor" id="valor">
+            0%
+        </div>
+
+        <input
+            type="range"
+            id="intensidade"
+            min="0"
+            max="100"
+            value="50"
+            aria-label="Intensidade"
+            disabled
+        >
+
+    </div>
+
+    <!-- MODOS -->
+
+    <div class="card">
+
+        <h2>⚡ Modos de Funcionamento</h2>
+
+        <div class="modos">
+
+            <button class="modo"
+                type="button"
+                data-modo="Extremo"
+                disabled>
+                🔥<br>VibremOn Extremo
+            </button>
+
+            <button class="modo"
+                type="button"
+                data-modo="Padrão"
+                disabled>
+                ⚡<br>VibremOn Padrão
+            </button>
+
+            <button class="modo"
+                type="button"
+                data-modo="Leve"
+                disabled>
+                🌿<br>VibremOn Leve
+            </button>
+
+            <button class="modo"
+                type="button"
+                data-modo="Gozim"
+                disabled>
+                💜<br>VibremOn Gozim
+            </button>
+
+        </div>
+
+        <p id="modoAtual" role="status">
+            Ligue para selecionar um modo.
+        </p>
+
+    </div>
+
+    <button class="sair" id="botaoSair" type="button">
+        🚪 Sair do painel
     </button>
 
-    <p class="descricao">
-        Toque para ligar ou desligar
-    </p>
-
 </section>
-
-<!-- INTENSIDADE -->
-
-<section class="card">
-
-    <h2>🎚️ Intensidade</h2>
-
-    <div class="intensidade" id="valor">
-        0%
-    </div>
-
-    <input
-        type="range"
-        id="intensidade"
-        min="0"
-        max="100"
-        value="50"
-        aria-label="Intensidade"
-        disabled
-    >
-
-    <div class="escala">
-        <span>0%</span>
-        <span>50%</span>
-        <span>100%</span>
-    </div>
-
-</section>
-
-<!-- MODOS -->
-
-<section class="card">
-
-    <h2>⚡ Modos de Funcionamento</h2>
-
-    <div class="modos">
-
-        <button class="modo"
-            type="button"
-            data-modo="Extremo"
-            aria-pressed="false"
-            disabled>
-            <span>🔥</span>
-            VibremOn<br>Extremo
-        </button>
-
-        <button class="modo"
-            type="button"
-            data-modo="Padrão"
-            aria-pressed="false"
-            disabled>
-            <span>⚡</span>
-            VibremOn<br>Padrão
-        </button>
-
-        <button class="modo"
-            type="button"
-            data-modo="Leve"
-            aria-pressed="false"
-            disabled>
-            <span>🌿</span>
-            VibremOn<br>Leve
-        </button>
-
-        <button class="modo"
-            type="button"
-            data-modo="Gozim"
-            aria-pressed="false"
-            disabled>
-            <span>💜</span>
-            VibremOn<br>Gozim
-        </button>
-
-    </div>
-
-    <p class="info" id="modoAtual" role="status">
-        Ligue para selecionar um modo.
-    </p>
-
-</section>
-
-<button class="sair" id="sair" type="button">
-    🚪 Sair do painel
-</button>
-
-<footer>
-    VibremOn © 2026
-</footer>
 
 </div>
 
 <script>
 
-// CÓDIGO DO DISPOSITIVO
+// ELEMENTOS
 
-const codigoSalvo =
-    sessionStorage.getItem("codigoDispositivo");
+const login = document.getElementById("login");
+const painel = document.getElementById("painel");
+const formLogin = document.getElementById("formLogin");
+const codigo = document.getElementById("codigo");
+const codigoPainel = document.getElementById("codigoPainel");
 
-// Retorna ao login se não houver código
-if (!codigoSalvo || !codigoSalvo.trim()) {
-    window.location.replace("index.html");
-} else {
-    document.getElementById("codigoDispositivo")
-        .textContent = codigoSalvo;
-}
+const power = document.getElementById("botaoPower");
+const status = document.getElementById("status");
+const intensidade = document.getElementById("intensidade");
+const valor = document.getElementById("valor");
+const modoAtual = document.getElementById("modoAtual");
 
-// ELEMENTOS DO PAINEL
+const botoesModo = document.querySelectorAll(".modo");
 
 let ligado = false;
 let modoSelecionado = "";
 
-const statusElemento =
-    document.getElementById("status");
+// LOGIN
 
-const power =
-    document.getElementById("power");
+formLogin.addEventListener("submit", function(event) {
 
-const intensidade =
-    document.getElementById("intensidade");
+    event.preventDefault();
 
-const valor =
-    document.getElementById("valor");
+    const codigoDigitado = codigo.value.trim();
 
-const modoAtual =
-    document.getElementById("modoAtual");
+    if (!codigoDigitado) {
+        document.getElementById("mensagem").textContent =
+            "Digite o código do dispositivo!";
+        return;
+    }
 
-const botoes =
-    document.querySelectorAll(".modo");
+    codigoPainel.textContent = codigoDigitado;
+
+    login.style.display = "none";
+    painel.style.display = "block";
+
+});
 
 // LIGAR E DESLIGAR
 
@@ -390,8 +363,8 @@ power.addEventListener("click", function() {
 
     if (ligado) {
 
-        statusElemento.textContent = "● Ligado";
-        statusElemento.classList.add("ligado");
+        status.textContent = "● Ligado";
+        status.classList.add("ligado");
 
         power.classList.add("ligado");
         power.setAttribute("aria-label", "Desligar");
@@ -399,43 +372,52 @@ power.addEventListener("click", function() {
 
         intensidade.disabled = false;
 
-        botoes.forEach(botao => {
+        botoesModo.forEach(botao => {
             botao.disabled = false;
         });
 
         atualizarIntensidade();
 
         modoAtual.textContent =
-            "Selecione um modo de funcionamento.";
+            "Selecione um modo.";
 
     } else {
 
-        statusElemento.textContent = "● Desligado";
-        statusElemento.classList.remove("ligado");
+        desligarPainel();
 
-        power.classList.remove("ligado");
-        power.setAttribute("aria-label", "Ligar");
-        power.setAttribute("aria-pressed", "false");
-
-        intensidade.disabled = true;
-
-        valor.textContent = "0%";
-
-        botoes.forEach(botao => {
-            botao.disabled = true;
-            botao.classList.remove("ativo");
-            botao.setAttribute("aria-pressed", "false");
-        });
-
-        modoSelecionado = "";
-
-        modoAtual.textContent =
-            "Ligue para selecionar um modo.";
     }
 
 });
 
-// ALTERAR INTENSIDADE
+// DESLIGAR
+
+function desligarPainel() {
+
+    ligado = false;
+
+    status.textContent = "● Desligado";
+    status.classList.remove("ligado");
+
+    power.classList.remove("ligado");
+    power.setAttribute("aria-label", "Ligar");
+    power.setAttribute("aria-pressed", "false");
+
+    intensidade.disabled = true;
+    valor.textContent = "0%";
+
+    botoesModo.forEach(botao => {
+        botao.disabled = true;
+        botao.classList.remove("ativo");
+        botao.setAttribute("aria-pressed", "false");
+    });
+
+    modoSelecionado = "";
+
+    modoAtual.textContent =
+        "Ligue para selecionar um modo.";
+}
+
+// INTENSIDADE
 
 function atualizarIntensidade() {
 
@@ -449,15 +431,15 @@ intensidade.addEventListener(
     atualizarIntensidade
 );
 
-// SELECIONAR MODOS
+// MODOS
 
-botoes.forEach(botao => {
+botoesModo.forEach(botao => {
 
     botao.addEventListener("click", function() {
 
         if (!ligado) return;
 
-        botoes.forEach(item => {
+        botoesModo.forEach(item => {
             item.classList.remove("ativo");
             item.setAttribute("aria-pressed", "false");
         });
@@ -474,16 +456,18 @@ botoes.forEach(botao => {
 
 });
 
-// SAIR DO PAINEL
+// SAIR
 
-document.getElementById("sair")
+document.getElementById("botaoSair")
 .addEventListener("click", function() {
 
-    ligado = false;
+    desligarPainel();
 
-    sessionStorage.removeItem("codigoDispositivo");
+    codigo.value = "";
+    codigoPainel.textContent = "";
 
-    window.location.replace("index.html");
+    painel.style.display = "none";
+    login.style.display = "block";
 
 });
 
