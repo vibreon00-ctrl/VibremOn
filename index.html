@@ -3,475 +3,1224 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VibremOn</title>
+<title>VibremOn | Controle Inteligente</title>
 
 <style>
+:root {
+  --azul: #3478ff;
+  --fundo: #080f24;
+  --card: #17213b;
+  --texto: #ffffff;
+  --suave: #aebbd4;
+  --borda: #30405f;
+}
+
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #050d1f, #102d59);
-    color: white;
-    padding: 20px;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(145deg, #071025, #142d58);
+  color: var(--texto);
+  min-height: 100vh;
 }
 
-.container {
-    max-width: 450px;
-    margin: 40px auto;
+.app {
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+  padding: 22px;
+}
+
+.tela {
+  display: none;
+}
+
+.tela.ativa {
+  display: block;
+}
+
+.logo {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.logo h1 {
+  font-size: 35px;
+  color: #66aaff;
+  margin-bottom: 8px;
+}
+
+.logo p {
+  color: var(--suave);
 }
 
 .card {
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 20px;
-    padding: 25px;
-    margin-bottom: 20px;
-    text-align: center;
-}
-
-h1 {
-    text-align: center;
-    font-size: 36px;
+  background: var(--card);
+  padding: 22px;
+  border-radius: 20px;
+  margin-bottom: 18px;
+  border: 1px solid var(--borda);
 }
 
 h2 {
-    font-size: 20px;
+  margin-top: 0;
 }
 
 p {
-    color: #a9bdd9;
-}
-
-input[type="text"] {
-    width: 100%;
-    padding: 15px;
-    margin-top: 15px;
-    border-radius: 10px;
-    border: 1px solid #45658b;
-    background: #10213d;
-    color: white;
-    font-size: 16px;
+  line-height: 1.5;
 }
 
 button {
-    cursor: pointer;
-    color: white;
-    font-size: 16px;
+  border: none;
+  border-radius: 13px;
+  padding: 15px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
 }
 
-.entrar {
-    width: 100%;
-    padding: 15px;
-    margin-top: 20px;
-    border: none;
-    border-radius: 10px;
-    background: #2563eb;
+button:active {
+  transform: scale(0.97);
 }
 
-.power {
-    width: 110px;
-    height: 110px;
-    border-radius: 50%;
-    background: #451e2a;
-    border: 3px solid #ef4444;
-    font-size: 45px;
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
-.power.ligado {
-    background: #065f46;
-    border-color: #4ade80;
-    box-shadow: 0 0 25px #16a34a70;
+.primario {
+  background: var(--azul);
+  color: white;
+  width: 100%;
+}
+
+.secundario {
+  background: #293c60;
+  color: white;
+  width: 100%;
+}
+
+.perigo {
+  background: #e63950;
+  color: white;
+  width: 100%;
+  margin-top: 12px;
+}
+
+input, select {
+  width: 100%;
+  padding: 15px;
+  border-radius: 12px;
+  background: #0b1630;
+  border: 1px solid #40547a;
+  color: white;
+  font-size: 16px;
+  margin: 10px 0 18px;
+}
+
+label {
+  color: var(--suave);
+  font-size: 14px;
+}
+
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.topo h2 {
+  margin: 0;
+  color: #69aaff;
 }
 
 .status {
-    margin: 15px;
-    color: #ff8c8c;
+  font-size: 13px;
+  color: #ffb84d;
 }
 
-.status.ligado {
-    color: #4ade80;
+.centro {
+  text-align: center;
+}
+
+.botao-energia {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  background: #243754;
+  border: 5px solid #5274a4;
+  color: white;
+  font-size: 55px;
+  margin: 20px auto;
+  display: block;
+}
+
+.botao-energia.ligado {
+  background: #176be9;
+  border-color: #83c3ff;
+  box-shadow: 0 0 35px #3478ff88;
+}
+
+.bateria-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.barra {
+  height: 15px;
+  background: #34435c;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.barra-interna {
+  height: 100%;
+  width: 100%;
+  background: #37d89b;
+  border-radius: 20px;
+  transition: width 0.4s;
+}
+
+.favorito {
+  background: #0d1b36;
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+
+.linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.toggle {
+  width: 58px;
+  height: 32px;
+  border-radius: 20px;
+  background: #40516e;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.toggle::before {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: white;
+  transition: 0.2s;
+}
+
+.toggle.ativo {
+  background: #3478ff;
+}
+
+.toggle.ativo::before {
+  transform: translateX(26px);
+}
+
+.opcoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.opcoes button {
+  background: #293c60;
+  color: white;
+}
+
+.opcoes button.selecionado {
+  background: #3478ff;
+}
+
+.navegacao {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.navegacao button {
+  flex: 1;
+}
+
+.aviso {
+  color: #ffb7c0;
+  font-size: 13px;
+}
+
+.pequeno {
+  color: var(--suave);
+  font-size: 13px;
 }
 
 .valor {
-    font-size: 40px;
-    color: #38bdf8;
-    margin: 20px;
+  font-size: 25px;
+  color: #75b7ff;
+  font-weight: bold;
 }
 
 input[type="range"] {
-    width: 100%;
-    accent-color: #38bdf8;
+  padding: 0;
+  accent-color: #3478ff;
 }
 
-.modos {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-}
-
-.modo {
-    padding: 20px 10px;
-    background: #10213d;
-    border: 2px solid #29476c;
-    border-radius: 12px;
-}
-
-.modo.ativo {
-    background: #12476c;
-    border-color: #38bdf8;
-}
-
-.modo:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-}
-
-.sair {
-    width: 100%;
-    padding: 15px;
-    border-radius: 10px;
-    border: 1px solid #45658b;
-    background: #10213d;
-}
-
-button:focus-visible,
-input:focus-visible {
-    outline: 3px solid #38bdf8;
-    outline-offset: 3px;
-}
-
-#painel {
-    display: none;
-}
-
-.codigo {
-    color: #38bdf8;
-    overflow-wrap: anywhere;
-}
-
-#mensagem {
-    color: #ff8c8c;
+@media(max-width: 360px) {
+  .app {
+    padding: 14px;
+  }
+  .card {
+    padding: 16px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="app">
 
 <!-- TELA DE LOGIN -->
 
-<section id="login">
+<section id="login" class="tela ativa">
 
-    <div class="card">
+  <div class="logo">
+    <h1>💙 VibremOn</h1>
+    <p>Controle inteligente do seu dispositivo</p>
+  </div>
 
-        <h1>💙 VibremOn</h1>
+  <div class="card">
 
-        <p>Conecte-se ao seu dispositivo</p>
+    <h2>🔐 Acessar dispositivo</h2>
 
-        <form id="formLogin">
+    <p class="pequeno">
+      Digite o código do seu dispositivo para acessar o painel.
+    </p>
 
-            <label for="codigo">
-                Código do dispositivo
-            </label>
+    <label for="codigo">Código do dispositivo</label>
 
-            <input
-                type="text"
-                id="codigo"
-                placeholder="Digite o código do dispositivo"
-                required
-            >
+    <input
+      type="text"
+      id="codigo"
+      placeholder="Ex: VIBREM001"
+      maxlength="30"
+      autocomplete="off"
+    >
 
-            <button class="entrar" type="submit">
-                Entrar →
-            </button>
+    <button class="primario" onclick="entrar()">
+      Conectar dispositivo
+    </button>
 
-        </form>
+    <p id="erroLogin" class="aviso" role="alert"></p>
 
-        <p id="mensagem" role="status"></p>
+  </div>
 
-    </div>
+  <p class="pequeno centro">
+    VibremOn • Painel de demonstração
+  </p>
 
 </section>
 
-<!-- PAINEL PRINCIPAL -->
 
-<section id="painel">
+<!-- TELA INICIAL -->
 
-    <h1>💙 VibremOn</h1>
+<section id="inicio" class="tela">
 
-    <div class="card">
+  <div class="topo">
+    <h2>💙 VibremOn</h2>
+    <span class="status" id="status">● Desligado</span>
+  </div>
 
-        <h2>Painel de Controle</h2>
+  <div class="card centro">
 
-        <p>
-            Código do dispositivo:
-        </p>
+    <h2>Controle principal</h2>
 
-        <strong class="codigo" id="codigoPainel"></strong>
-
-    </div>
-
-    <!-- LIGAR E DESLIGAR -->
-
-    <div class="card">
-
-        <h2>Controle do Dispositivo</h2>
-
-        <p class="status" id="status" role="status">
-            ● Desligado
-        </p>
-
-        <button
-           <button
-    class="power"
-    id="botaoPower"
-    type="button"
-    aria-label="Ligar"
-    aria-pressed="false">
-    &#x23FB;
-</button>
-        </button>
-
-        <p>Toque para ligar ou desligar</p>
-
-    </div>
-
-    <!-- INTENSIDADE -->
-
-    <div class="card">
-
-        <h2>🎚️ Intensidade</h2>
-
-        <div class="valor" id="valor">
-            0%
-        </div>
-
-        <input
-            type="range"
-            id="intensidade"
-            min="0"
-            max="100"
-            value="50"
-            aria-label="Intensidade"
-            disabled
-        >
-
-    </div>
-
-    <!-- MODOS -->
-
-    <div class="card">
-
-        <h2>⚡ Modos de Funcionamento</h2>
-
-        <div class="modos">
-
-            <button class="modo"
-                type="button"
-                data-modo="Extremo"
-                disabled>
-                🔥<br>VibremOn Extremo
-            </button>
-
-            <button class="modo"
-                type="button"
-                data-modo="Padrão"
-                disabled>
-                ⚡<br>VibremOn Padrão
-            </button>
-
-            <button class="modo"
-                type="button"
-                data-modo="Leve"
-                disabled>
-                🌿<br>VibremOn Leve
-            </button>
-
-            <button class="modo"
-                type="button"
-                data-modo="Gozim"
-                disabled>
-                💜<br>VibremOn Gozim
-            </button>
-
-        </div>
-
-        <p id="modoAtual" role="status">
-            Ligue para selecionar um modo.
-        </p>
-
-    </div>
-
-    <button class="sair" id="botaoSair" type="button">
-        🚪 Sair do painel
+    <button
+      id="energia"
+      class="botao-energia"
+      onclick="alternarEnergia()"
+      aria-label="Ligar ou desligar"
+      aria-pressed="false"
+    >
+      ⏻
     </button>
+
+    <h3 id="textoEnergia">Dispositivo desligado</h3>
+
+    <p class="pequeno">
+      Toque no botão para ligar ou desligar.
+    </p>
+
+  </div>
+
+
+  <div class="card">
+
+    <div class="bateria-info">
+      <strong>🔋 Bateria estimada</strong>
+      <strong id="porcentagem">100%</strong>
+    </div>
+
+    <div class="barra">
+      <div id="barraBateria" class="barra-interna"></div>
+    </div>
+
+    <p class="pequeno">
+      Simulação: -25% a cada 2 horas de funcionamento.
+    </p>
+
+  </div>
+
+
+  <div class="card">
+
+    <h3>⭐ Meus favoritos</h3>
+
+    <div class="favorito">
+      <p id="favoritoTexto">
+        Nenhuma configuração favorita salva.
+      </p>
+    </div>
+
+    <button
+      class="secundario"
+      onclick="aplicarFavorito()"
+      id="aplicarFavorito"
+    >
+      Aplicar favorito
+    </button>
+
+  </div>
+
+
+  <div class="card">
+
+    <h3>📱 Dispositivo</h3>
+
+    <p>
+      Código: <strong id="codigoExibido"></strong>
+    </p>
+
+    <p class="pequeno" id="modoAtual">
+      Modo atual: Padrão
+    </p>
+
+    <p class="pequeno" id="intensidadeAtual">
+      Intensidade: 50%
+    </p>
+
+  </div>
+
+
+  <button class="perigo" onclick="paradaImediata()">
+    🛑 PARADA IMEDIATA
+  </button>
+
+  <div class="navegacao">
+
+    <button class="secundario" onclick="sair()">
+      Sair
+    </button>
+
+    <button class="primario" onclick="mostrarTela('controles')">
+      ⚙️ Controles
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- SEGUNDA TELA -->
+
+<section id="controles" class="tela">
+
+  <div class="topo">
+    <h2>⚙️ Controles</h2>
+    <span class="status" id="status2">● Desligado</span>
+  </div>
+
+
+  <div class="card">
+
+    <h3>⏱️ Temporizador</h3>
+
+    <p class="pequeno">
+      Escolha quando o dispositivo deverá desligar.
+    </p>
+
+    <select id="temporizador">
+      <option value="0">Desativado</option>
+      <option value="5">5 minutos</option>
+      <option value="10">10 minutos</option>
+      <option value="15">15 minutos</option>
+      <option value="30">30 minutos</option>
+    </select>
+
+    <button class="primario" onclick="ativarTemporizador()">
+      Ativar temporizador
+    </button>
+
+    <p id="tempoRestante" class="valor">
+      Desativado
+    </p>
+
+  </div>
+
+
+  <div class="card">
+
+    <h3>💓 Pulsação</h3>
+
+    <div class="linha">
+
+      <p class="pequeno">
+        Padrão de vibração intermitente.
+      </p>
+
+      <button
+        id="togglePulsacao"
+        class="toggle"
+        onclick="alternarPulsacao()"
+        aria-label="Alternar pulsação"
+        aria-pressed="false"
+      ></button>
+
+    </div>
+
+  </div>
+
+
+  <div class="card">
+
+    <h3>🌊 Ondas</h3>
+
+    <div class="linha">
+
+      <p class="pequeno">
+        A intensidade aumenta e diminui gradualmente.
+      </p>
+
+      <button
+        id="toggleOndas"
+        class="toggle"
+        onclick="alternarOndas()"
+        aria-label="Alternar ondas"
+        aria-pressed="false"
+      ></button>
+
+    </div>
+
+  </div>
+
+
+  <div class="card">
+
+    <h3>🎚️ Intensidade</h3>
+
+    <p class="valor" id="valorIntensidade">50%</p>
+
+    <input
+      id="intensidade"
+      type="range"
+      min="0"
+      max="100"
+      value="50"
+      oninput="alterarIntensidade()"
+    >
+
+  </div>
+
+
+  <div class="card">
+
+    <h3>⚡ Modos VibremOn</h3>
+
+    <div class="opcoes">
+
+      <button onclick="selecionarModo('Leve')" id="modoLeve">
+        🌿 Leve
+      </button>
+
+      <button onclick="selecionarModo('Padrão')" id="modoPadrão">
+        💙 Padrão
+      </button>
+
+      <button onclick="selecionarModo('Extremo')" id="modoExtremo">
+        🔥 Extremo
+      </button>
+
+      <button onclick="selecionarModo('Gozim')" id="modoGozim">
+        💜 Gozim
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <div class="card">
+
+    <h3>⭐ Favoritos</h3>
+
+    <p class="pequeno">
+      Salve o modo e a intensidade selecionados.
+    </p>
+
+    <button class="primario" onclick="salvarFavorito()">
+      ⭐ Salvar como favorito
+    </button>
+
+  </div>
+
+
+  <div class="card">
+
+    <h3>🔒 Bloqueio</h3>
+
+    <div class="linha">
+
+      <p class="pequeno">
+        Impede alterações acidentais nas configurações.
+      </p>
+
+      <button
+        id="toggleBloqueio"
+        class="toggle"
+        onclick="alternarBloqueio()"
+        aria-label="Alternar bloqueio"
+        aria-pressed="false"
+      ></button>
+
+    </div>
+
+    <p class="pequeno" id="textoBloqueio">
+      Controles desbloqueados
+    </p>
+
+  </div>
+
+
+  <button class="perigo" onclick="paradaImediata()">
+    🛑 PARADA IMEDIATA
+  </button>
+
+  <div class="navegacao">
+
+    <button class="primario" onclick="mostrarTela('inicio')">
+      ← Voltar ao início
+    </button>
+
+  </div>
 
 </section>
 
 </div>
 
+
 <script>
 
-// ELEMENTOS
-
-const login = document.getElementById("login");
-const painel = document.getElementById("painel");
-const formLogin = document.getElementById("formLogin");
-const codigo = document.getElementById("codigo");
-const codigoPainel = document.getElementById("codigoPainel");
-
-const power = document.getElementById("botaoPower");
-const status = document.getElementById("status");
-const intensidade = document.getElementById("intensidade");
-const valor = document.getElementById("valor");
-const modoAtual = document.getElementById("modoAtual");
-
-const botoesModo = document.querySelectorAll(".modo");
+// ESTADO DO APLICATIVO
 
 let ligado = false;
-let modoSelecionado = "";
+let bloqueado = false;
+
+let pulsacao = false;
+let ondas = false;
+
+let intensidade = 50;
+let modo = "Padrão";
+
+let bateria = 100;
+let tempoUso = 0;
+
+let tempoLimite = null;
+let inicioFuncionamento = null;
+
+let favorito = null;
+
+const CHAVE = "vibremon_estado_v1";
+
+
+// CARREGAR DADOS SALVOS
+
+function carregarDados() {
+
+  try {
+
+    const dados = JSON.parse(localStorage.getItem(CHAVE));
+
+    if (!dados) return;
+
+    bateria = Math.max(0, Math.min(100, Number(dados.bateria) || 0));
+    tempoUso = Math.max(0, Number(dados.tempoUso) || 0);
+
+    if (dados.favorito) {
+      favorito = dados.favorito;
+    }
+
+    if (typeof dados.intensidade === "number") {
+      intensidade = Math.max(0, Math.min(100, dados.intensidade));
+    }
+
+    if (["Leve", "Padrão", "Extremo", "Gozim"].includes(dados.modo)) {
+      modo = dados.modo;
+    }
+
+  } catch (erro) {
+    console.log("Não foi possível carregar os dados.");
+  }
+
+}
+
+
+// SALVAR DADOS
+
+function salvarDados() {
+
+  localStorage.setItem(CHAVE, JSON.stringify({
+    bateria,
+    tempoUso,
+    intensidade,
+    modo,
+    favorito
+  }));
+
+}
+
+
+// NAVEGAÇÃO
+
+function mostrarTela(id) {
+
+  document.querySelectorAll(".tela").forEach(tela => {
+    tela.classList.remove("ativa");
+  });
+
+  document.getElementById(id).classList.add("ativa");
+
+  atualizarInterface();
+
+  window.scrollTo(0, 0);
+
+}
+
 
 // LOGIN
 
-formLogin.addEventListener("submit", function(event) {
+function entrar() {
 
-    event.preventDefault();
+  const codigo = document.getElementById("codigo").value.trim();
 
-    const codigoDigitado = codigo.value.trim();
+  if (codigo.length < 4) {
 
-    if (!codigoDigitado) {
-        document.getElementById("mensagem").textContent =
-            "Digite o código do dispositivo!";
-        return;
-    }
+    document.getElementById("erroLogin").textContent =
+      "Digite um código com pelo menos 4 caracteres.";
 
-    codigoPainel.textContent = codigoDigitado;
+    return;
 
-    login.style.display = "none";
-    painel.style.display = "block";
+  }
 
-});
+  document.getElementById("erroLogin").textContent = "";
 
-// LIGAR E DESLIGAR
+  document.getElementById("codigoExibido").textContent = codigo;
 
-power.addEventListener("click", function() {
+  sessionStorage.setItem("vibremon_codigo", codigo);
 
-    ligado = !ligado;
+  mostrarTela("inicio");
 
-    if (ligado) {
-
-        status.textContent = "● Ligado";
-        status.classList.add("ligado");
-
-        power.classList.add("ligado");
-        power.setAttribute("aria-label", "Desligar");
-        power.setAttribute("aria-pressed", "true");
-
-        intensidade.disabled = false;
-
-        botoesModo.forEach(botao => {
-            botao.disabled = false;
-        });
-
-        atualizarIntensidade();
-
-        modoAtual.textContent =
-            "Selecione um modo.";
-
-    } else {
-
-        desligarPainel();
-
-    }
-
-});
-
-// DESLIGAR
-
-function desligarPainel() {
-
-    ligado = false;
-
-    status.textContent = "● Desligado";
-    status.classList.remove("ligado");
-
-    power.classList.remove("ligado");
-    power.setAttribute("aria-label", "Ligar");
-    power.setAttribute("aria-pressed", "false");
-
-    intensidade.disabled = true;
-    valor.textContent = "0%";
-
-    botoesModo.forEach(botao => {
-        botao.disabled = true;
-        botao.classList.remove("ativo");
-        botao.setAttribute("aria-pressed", "false");
-    });
-
-    modoSelecionado = "";
-
-    modoAtual.textContent =
-        "Ligue para selecionar um modo.";
 }
 
-// INTENSIDADE
-
-function atualizarIntensidade() {
-
-    if (!ligado) return;
-
-    valor.textContent = intensidade.value + "%";
-}
-
-intensidade.addEventListener(
-    "input",
-    atualizarIntensidade
-);
-
-// MODOS
-
-botoesModo.forEach(botao => {
-
-    botao.addEventListener("click", function() {
-
-        if (!ligado) return;
-
-        botoesModo.forEach(item => {
-            item.classList.remove("ativo");
-            item.setAttribute("aria-pressed", "false");
-        });
-
-        botao.classList.add("ativo");
-        botao.setAttribute("aria-pressed", "true");
-
-        modoSelecionado = botao.dataset.modo;
-
-        modoAtual.textContent =
-            "Modo ativo: VibremOn " + modoSelecionado;
-
-    });
-
-});
 
 // SAIR
 
-document.getElementById("botaoSair")
-.addEventListener("click", function() {
+function sair() {
 
-    desligarPainel();
+  desligar();
 
-    codigo.value = "";
-    codigoPainel.textContent = "";
+  sessionStorage.removeItem("vibremon_codigo");
 
-    painel.style.display = "none";
-    login.style.display = "block";
+  document.getElementById("codigo").value = "";
 
-});
+  mostrarTela("login");
+
+}
+
+
+// ENERGIA
+
+function alternarEnergia() {
+
+  if (bloqueado) {
+    alert("Desbloqueie os controles primeiro.");
+    return;
+  }
+
+  if (ligado) {
+    desligar();
+  } else {
+    ligar();
+  }
+
+}
+
+
+function ligar() {
+
+  atualizarBateria();
+
+  if (bateria <= 0) {
+    alert("Bateria estimada esgotada.");
+    return;
+  }
+
+  ligado = true;
+  inicioFuncionamento = Date.now();
+
+  atualizarInterface();
+
+}
+
+
+function desligar() {
+
+  atualizarBateria();
+
+  ligado = false;
+  inicioFuncionamento = null;
+
+  tempoLimite = null;
+
+  atualizarInterface();
+  salvarDados();
+
+}
+
+
+// PARADA IMEDIATA
+
+function paradaImediata() {
+
+  desligar();
+
+  pulsacao = false;
+  ondas = false;
+
+  atualizarInterface();
+
+  alert("🛑 Parada imediata acionada!");
+
+}
+
+
+// BATERIA SIMULADA
+
+function atualizarBateria() {
+
+  if (!ligado || inicioFuncionamento === null) return;
+
+  const agora = Date.now();
+
+  const decorrido = Math.max(0, agora - inicioFuncionamento);
+
+  tempoUso += decorrido;
+
+  inicioFuncionamento = agora;
+
+  // 2 horas = 7.200.000 milissegundos
+  // A cada 2 horas, diminui 25%
+
+  const ciclos = Math.floor(tempoUso / 7200000);
+
+  if (ciclos > 0) {
+
+    bateria = Math.max(0, bateria - ciclos * 25);
+
+    tempoUso = tempoUso % 7200000;
+
+    salvarDados();
+
+  }
+
+  if (bateria <= 0) {
+
+    ligado = false;
+    inicioFuncionamento = null;
+    tempoLimite = null;
+
+  }
+
+}
+
+
+// TEMPORIZADOR
+
+function ativarTemporizador() {
+
+  if (bloqueado) {
+    alert("Desbloqueie os controles.");
+    return;
+  }
+
+  const minutos = Number(
+    document.getElementById("temporizador").value
+  );
+
+  if (minutos === 0) {
+
+    tempoLimite = null;
+    atualizarInterface();
+    return;
+
+  }
+
+  if (!ligado) {
+
+    alert("Ligue o dispositivo antes de ativar o temporizador.");
+    return;
+
+  }
+
+  tempoLimite = Date.now() + minutos * 60000;
+
+  atualizarInterface();
+
+}
+
+
+// PULSAÇÃO
+
+function alternarPulsacao() {
+
+  if (bloqueado) return;
+
+  pulsacao = !pulsacao;
+
+  if (pulsacao) {
+    ondas = false;
+  }
+
+  atualizarInterface();
+
+}
+
+
+// ONDAS
+
+function alternarOndas() {
+
+  if (bloqueado) return;
+
+  ondas = !ondas;
+
+  if (ondas) {
+    pulsacao = false;
+  }
+
+  atualizarInterface();
+
+}
+
+
+// BLOQUEIO
+
+function alternarBloqueio() {
+
+  bloqueado = !bloqueado;
+
+  atualizarInterface();
+
+}
+
+
+// INTENSIDADE
+
+function alterarIntensidade() {
+
+  if (bloqueado) return;
+
+  intensidade = Number(
+    document.getElementById("intensidade").value
+  );
+
+  atualizarInterface();
+  salvarDados();
+
+}
+
+
+// MODOS
+
+function selecionarModo(novoModo) {
+
+  if (bloqueado) {
+    alert("Controles bloqueados.");
+    return;
+  }
+
+  modo = novoModo;
+
+  if (modo === "Leve") {
+    intensidade = 25;
+    pulsacao = false;
+    ondas = false;
+  }
+
+  if (modo === "Padrão") {
+    intensidade = 50;
+    pulsacao = false;
+    ondas = false;
+  }
+
+  if (modo === "Extremo") {
+    intensidade = 85;
+    pulsacao = false;
+    ondas = false;
+  }
+
+  if (modo === "Gozim") {
+    intensidade = 60;
+    ondas = true;
+    pulsacao = false;
+  }
+
+  atualizarInterface();
+  salvarDados();
+
+}
+
+
+// FAVORITOS
+
+function salvarFavorito() {
+
+  if (bloqueado) return;
+
+  favorito = {
+    modo: modo,
+    intensidade: intensidade,
+    pulsacao: pulsacao,
+    ondas: ondas
+  };
+
+  salvarDados();
+  atualizarInterface();
+
+  alert("⭐ Favorito salvo com sucesso!");
+
+}
+
+
+function aplicarFavorito() {
+
+  if (bloqueado) {
+    alert("Desbloqueie os controles.");
+    return;
+  }
+
+  if (!favorito) return;
+
+  modo = favorito.modo;
+  intensidade = favorito.intensidade;
+
+  pulsacao = favorito.pulsacao;
+  ondas = favorito.ondas;
+
+  atualizarInterface();
+  salvarDados();
+
+  alert("⭐ Favorito aplicado!");
+
+}
+
+
+// ATUALIZAR INTERFACE
+
+function atualizarInterface() {
+
+  // ENERGIA
+
+  const botao = document.getElementById("energia");
+
+  botao.classList.toggle("ligado", ligado);
+  botao.setAttribute("aria-pressed", String(ligado));
+
+  document.getElementById("textoEnergia").textContent =
+    ligado ? "Dispositivo ligado" : "Dispositivo desligado";
+
+  const status = ligado ? "● Ligado" : "● Desligado";
+
+  document.getElementById("status").textContent = status;
+  document.getElementById("status2").textContent = status;
+
+  // BATERIA
+
+  document.getElementById("porcentagem").textContent =
+    bateria + "%";
+
+  const barra = document.getElementById("barraBateria");
+
+  barra.style.width = bateria + "%";
+
+  if (bateria > 50) {
+    barra.style.background = "#37d89b";
+  } else if (bateria > 25) {
+    barra.style.background = "#ffcb45";
+  } else {
+    barra.style.background = "#ff5268";
+  }
+
+  // INTENSIDADE
+
+  document.getElementById("intensidade").value = intensidade;
+
+  document.getElementById("valorIntensidade").textContent =
+    intensidade + "%";
+
+  document.getElementById("intensidadeAtual").textContent =
+    "Intensidade: " + intensidade + "%";
+
+  document.getElementById("modoAtual").textContent =
+    "Modo atual: " + modo;
+
+  // TOGGLES
+
+  document.getElementById("togglePulsacao")
+    .classList.toggle("ativo", pulsacao);
+
+  document.getElementById("toggleOndas")
+    .classList.toggle("ativo", ondas);
+
+  document.getElementById("toggleBloqueio")
+    .classList.toggle("ativo", bloqueado);
+
+  document.getElementById("togglePulsacao")
+    .setAttribute("aria-pressed", String(pulsacao));
+
+  document.getElementById("toggleOndas")
+    .setAttribute("aria-pressed", String(ondas));
+
+  document.getElementById("toggleBloqueio")
+    .setAttribute("aria-pressed", String(bloqueado));
+
+  document.getElementById("textoBloqueio").textContent =
+    bloqueado ? "🔒 Controles bloqueados" : "🔓 Controles desbloqueados";
+
+  // MODOS
+
+  ["Leve", "Padrão", "Extremo", "Gozim"].forEach(nome => {
+
+    document.getElementById("modo" + nome)
+      .classList.toggle("selecionado", modo === nome);
+
+  });
+
+  // FAVORITOS
+
+  if (favorito) {
+
+    document.getElementById("favoritoTexto").textContent =
+      "⭐ VibremOn " + favorito.modo +
+      " | Intensidade: " + favorito.intensidade + "%" +
+      (favorito.pulsacao ? " | Pulsação" : "") +
+      (favorito.ondas ? " | Ondas" : "");
+
+  } else {
+
+    document.getElementById("favoritoTexto").textContent =
+      "Nenhuma configuração favorita salva.";
+
+  }
+
+  document.getElementById("aplicarFavorito").disabled =
+    !favorito || bloqueado;
+
+  // BLOQUEAR CONTROLES DE CONFIGURAÇÃO
+
+  document.getElementById("intensidade").disabled = bloqueado;
+  document.getElementById("temporizador").disabled = bloqueado;
+
+  document.querySelectorAll(
+    "#controles button:not(#toggleBloqueio):not(.perigo)"
+  ).forEach(botao => {
+
+    // Permitir voltar ao início mesmo bloqueado
+    if (botao.textContent.includes("Voltar ao início")) return;
+
+    botao.disabled = bloqueado;
+
+  });
+
+  // TEMPORIZADOR
+
+  atualizarTempoRestante();
+
+}
+
+
+// CONTAGEM DO TEMPORIZADOR
+
+function atualizarTempoRestante() {
+
+  const elemento = document.getElementById("tempoRestante");
+
+  if (tempoLimite === null) {
+
+    elemento.textContent = "Desativado";
+    return;
+
+  }
+
+  const restante = Math.max(0, tempoLimite - Date.now());
+
+  const minutos = Math.floor(restante / 60000);
+
+  const segundos = Math.floor((restante % 60000) / 1000);
+
+  elemento.textContent =
+    String(minutos).padStart(2, "0") + ":" +
+    String(segundos).padStart(2, "0");
+
+}
+
+
+// RELÓGIO DO APLICATIVO
+
+setInterval(() => {
+
+  atualizarBateria();
+
+  if (ligado && tempoLimite !== null) {
+
+    if (Date.now() >= tempoLimite) {
+
+      desligar();
+
+      alert("⏱️ Temporizador finalizado. Dispositivo desligado.");
+
+    }
+
+  }
+
+  atualizarInterface();
+
+}, 1000);
+
+
+// INICIALIZAÇÃO
+
+carregarDados();
+
+atualizarInterface();
 
 </script>
 
